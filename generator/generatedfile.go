@@ -34,6 +34,10 @@ func (b *GeneratedFile) ShouldPool(message *protogen.Message) bool {
 		return true
 	}
 
+	if message.GoIdent.GoName == "AVMessage" {
+		return true
+	}
+
 	ext := proto.GetExtension(message.Desc.Options(), vtproto.E_Mempool)
 	if mempool, ok := ext.(bool); ok {
 		return mempool
